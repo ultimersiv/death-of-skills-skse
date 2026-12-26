@@ -1,0 +1,162 @@
+; Death of Skills. To translate, copy this file as DeathOfSkills_<your game's sLanguage>.txt, keep each key and
+; the tab after it, and translate the rest of the line. {name} placeholders may move or go, but add no new ones.
+; Lines with | hold plural forms. A line left out shows the English. Save as UTF-16 LE with a BOM.
+; The message in the corner after a death. In DeathSkillList (skills that lost progress) and DeathLevelList (skills that lost a level), {list} is skill names joined by DeathListSeparator, or DeathSkills when more than three lost anything; in DeathSkillList, {n} is the most any of them lost, in percent of a full bar.
+; The message's parts are joined by DeathSentenceSeparator; keep their spaces, or empty them. DeathGoldItems puts the game's coin name in the plural, unless it is DeathGoldName or already in the plural (Septims); write it as {item} alone if your language cannot do that.
+; DeathGoldAndSouls takes the place of DeathGoldTaken when the dragon that took your souls took the gold too.
+$DeathOfSkills_DeathStreak	Streak: {n}
+$DeathOfSkills_DeathNoSkillLost	No progress lost
+$DeathOfSkills_DeathListSeparator	, 
+$DeathOfSkills_DeathSkills	{n} skill|{n} skills
+$DeathOfSkills_DeathSkillList	{list}: -{n}%
+$DeathOfSkills_DeathLevelList	{list}: -1 level
+$DeathOfSkills_DeathGoldTaken	{taker} took {amount} {item}
+$DeathOfSkills_DeathGoldAndSouls	{taker} took {amount} {item} and a dragon soul|{taker} took {amount} {item} and {n} dragon souls
+$DeathOfSkills_DeathGoldName	gold
+$DeathOfSkills_DeathGoldItems	{item}|{item}s
+$DeathOfSkills_DeathUnknownTaker	An enemy
+$DeathOfSkills_DeathDragonSouls	{dragon} took a dragon soul|{dragon} took {n} dragon souls
+$DeathOfSkills_DeathStress	Stress +{n}
+$DeathOfSkills_DeathSentenceSeparator	. 
+; The other messages in the corner.
+$DeathOfSkills_NotifyStreakOver	Your death streak is over.
+$DeathOfSkills_NotifyDragonSoulsBack	A dragon soul returns to you.|{n} dragon souls return to you.
+$DeathOfSkills_NotifyNeedsDds	Death of Skills needs Death Defiance System. Deaths are vanilla.
+; The patrons' names, and the small pieces the stories in SKSE/Plugins/DeathOfSkills/DeathOfSkills_Lore_<language>.txt are built with (translate that file too). LoreNumbers holds the words for 0 to 20, split by |; they replace {n} in LoreSkillCount, LoreWhoHighest, LoreHours and LoreSleepTimes. LoreListSeparator and LoreListLast join names ("A, B and C").
+; LoreSkillsAmong counts a long list of skills and names two of them. The LoreAmount lines say how much of a bar a skill lost; LoreAmountUpTo wraps one when some skill had less to lose. LoreWho says which skills pay each death, LoreLevelRule follows it mid-sentence (so it starts with its own comma, or is empty), and the LoreRest lines say how a death streak ends.
+; LoreSleepTimes, used only when more than one sleep ends a streak, puts how many times ({n}) with LoreHours ({hours}); the LoreRest lines' {hours} holds either.
+$DeathOfSkills_PatronAkatosh	Akatosh
+$DeathOfSkills_PatronArkay	Arkay
+$DeathOfSkills_PatronTsun	Tsun
+$DeathOfSkills_PatronHermaeusMora	Hermaeus Mora
+$DeathOfSkills_PatronSanguine	Sanguine
+$DeathOfSkills_LoreNumbers	zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty
+$DeathOfSkills_LoreListSeparator	, 
+$DeathOfSkills_LoreListLast	 and 
+$DeathOfSkills_LoreSentenceSeparator	 
+$DeathOfSkills_LoreSkillCount	{n} skill|{n} skills
+$DeathOfSkills_LoreSkillsAmong	{count}, {names} among them,
+$DeathOfSkills_LoreAmountQuarter	a quarter of a bar
+$DeathOfSkills_LoreAmountHalf	half a bar
+$DeathOfSkills_LoreAmountThreeQuarters	three quarters of a bar
+$DeathOfSkills_LoreAmountFull	a full bar
+$DeathOfSkills_LoreAmountPercent	{n}% of a full bar
+$DeathOfSkills_LoreAmountUpTo	up to {amount}
+$DeathOfSkills_LoreWhoHighest	your greatest skill|your {n} greatest skills
+$DeathOfSkills_LoreWhoTicked	every skill you left ticked
+$DeathOfSkills_LoreWhoEvery	every skill you have
+$DeathOfSkills_LoreLevelRule	, and one with an empty bar falls a level
+$DeathOfSkills_LoreHours	{n} hour|{n} hours
+$DeathOfSkills_LoreSleepTimes	{hours} {n} time|{hours} {n} times
+$DeathOfSkills_LoreRestBoth	sleep {hours} or cure yourself of disease
+$DeathOfSkills_LoreRestSleep	sleep {hours}
+$DeathOfSkills_LoreRestCure	cure yourself of disease
+$DeathOfSkills_QuizAccept	Accept the price
+; The in-game menu. MenuFormat lines are slider formats: keep their %d, %.0f or %.1f, and write %% for a percent sign. The menu's page names stay English.
+$DeathOfSkills_MenuWriteFailed	Could not write DeathOfSkills_custom.ini. Changes apply now but will not survive a restart.
+$DeathOfSkills_MenuReset	Reset to defaults
+$DeathOfSkills_MenuResetTitle	Reset to defaults?
+$DeathOfSkills_MenuResetQuestion	Reset all {page} settings to defaults?
+$DeathOfSkills_MenuYes	Yes
+$DeathOfSkills_MenuNo	No
+$DeathOfSkills_MenuOff	Off
+$DeathOfSkills_MenuNone	None
+$DeathOfSkills_MenuAny	Any
+$DeathOfSkills_MenuFormatSeconds	%.0f s
+$DeathOfSkills_MenuEnable	Enable Death of Skills
+$DeathOfSkills_MenuEnableHelp	Untick to let deaths through as real deaths, whatever the settings below say.
+$DeathOfSkills_MenuStandingAside	Standing aside: you are essential through {reason}, so the game handles deaths.
+$DeathOfSkills_MenuEssentialBase	a script calling SetEssential on the player
+$DeathOfSkills_MenuEssentialAlias	the {alias} alias of quest {quest}
+$DeathOfSkills_MenuDdsMissing	Death Defiance System is missing or could not be used, so deaths are vanilla.
+$DeathOfSkills_MenuNotification	Messages
+$DeathOfSkills_MenuPopup	Story on each death
+$DeathOfSkills_MenuPopupHelp	A message box tells, as one story, who brought you back and what the death took. Off, a short line in the corner says what it cost. The stories are in DeathOfSkills_Lore_ENGLISH.txt; write your own in DeathOfSkills_Lore_custom.txt beside it.
+$DeathOfSkills_MenuNotify	Corner messages
+$DeathOfSkills_MenuNotifyHelp	A message in the corner when a death streak ends, and when a dragon that took your souls dies and gives them back. With the story off, also what a death cost.
+$DeathOfSkills_MenuFirstDeath	Explain the first death
+$DeathOfSkills_MenuFirstDeathHelp	The first time each character would die, they choose who brings them back, and the story tells what a death costs from then on.
+$DeathOfSkills_MenuPatronDefault	Patron for new characters
+$DeathOfSkills_MenuPatronDefaultHelp	Who brings back a character that has not chosen yet. Ask lets each character choose on their first death.
+$DeathOfSkills_MenuPatronAsk	Ask
+$DeathOfSkills_MenuPatronCurrent	This character's patron
+$DeathOfSkills_MenuPatronCurrentHelp	Who brought this character back. A change shows from the next death on, and is kept in this character's saves.
+$DeathOfSkills_MenuPatronNone	Not chosen yet
+$DeathOfSkills_MenuQuiz	Lore quiz
+$DeathOfSkills_MenuQuizHelp	From the second death on, your patron asks a question about the Elder Scrolls before the death takes anything. Answer rightly and the death costs nothing; wrongly, and it costs twice; Accept the price costs what a death always does. The questions are in DeathOfSkills_Quiz_ENGLISH.txt.
+$DeathOfSkills_MenuReveal	Tell the right answer
+$DeathOfSkills_MenuRevealHelp	Whether the patron tells you the right answer: after a wrong answer only, or after accepting the price too.
+$DeathOfSkills_MenuRevealNever	Never
+$DeathOfSkills_MenuRevealWrong	When wrong
+$DeathOfSkills_MenuRevealMissed	When wrong or accepted
+$DeathOfSkills_MenuRecovery	Recovery
+$DeathOfSkills_MenuHealth	Health restored
+$DeathOfSkills_MenuHealthHelp	Share of your maximum health you get back. Health above it is never taken away.
+$DeathOfSkills_MenuRefill	Refill stamina and magicka
+$DeathOfSkills_MenuRefillHelp	Refills your stamina and magicka to full. Off, they stay as they were.
+$DeathOfSkills_MenuRagdoll	Ragdoll
+$DeathOfSkills_MenuRagdollHelp	Knocks you over like a body, and you get up on your own a moment later. Not in water or on a horse, and not after a fall, where it could knock you off the ledge you were put back on.
+$DeathOfSkills_MenuProtection	Protection
+$DeathOfSkills_MenuProtectionHelp	Seconds after a death in which another killing blow is shrugged off and costs nothing.
+$DeathOfSkills_MenuEthereal	Ethereal
+$DeathOfSkills_MenuEtherealHelp	Become Ethereal for as long as enemies are kept calm, or the protection time if that is longer. Nothing can hurt you while it lasts, and attacking ends it. A fall would be harmless too, so while it lasts, landing from a long fall puts you back on solid ground instead, when a deadly fall is set to do that.
+$DeathOfSkills_MenuEnemies	Enemies
+$DeathOfSkills_MenuCalmFor	Calm for
+$DeathOfSkills_MenuCalmForHelp	Seconds enemies are kept from fighting you, long enough to get away. Any enemy you hit is free to fight back, and so are your followers once you fight.
+$DeathOfSkills_MenuCalmRadius	Calm radius
+$DeathOfSkills_MenuCalmRadiusHelp	How far around you enemies are calmed. 4096 is about 58 metres.
+$DeathOfSkills_MenuFormatUnits	%.0f units
+$DeathOfSkills_MenuCalmFollowers	Calm followers too
+$DeathOfSkills_MenuCalmFollowersHelp	Your followers and your summons stop fighting as well, so they do not break the calm by attacking.
+$DeathOfSkills_MenuHealEnemies	Heal enemies
+$DeathOfSkills_MenuHealEnemiesHelp	Share of their maximum health enemies near you get back, with their stamina and magicka to full. Off, they get none of it back.
+$DeathOfSkills_MenuHealBosses	Heal dragons and bosses
+$DeathOfSkills_MenuHealBossesHelp	Dragons, and the bosses at the end of a dungeon or a lair, get their health back too. Off, a dragon or boss you wounded stays wounded, so a hard fight can be won over several deaths.
+$DeathOfSkills_MenuGold	Gold
+$DeathOfSkills_MenuGoldShare	Share lost
+$DeathOfSkills_MenuGoldShareHelp	Share of your gold a death costs. The death streak multiplies it, so at 5% the second death costs 10%. The nearest enemy fighting you takes it if they are within about 15 metres of where you fell, so you can win it back; otherwise you keep it.
+$DeathOfSkills_MenuGoldCreatures	Creatures take it too
+$DeathOfSkills_MenuGoldCreaturesHelp	Animals, monsters and dragons can take the gold as well. Off, only people do: men, mer, vampires and dremora, not draugr, falmer or skeletons.
+$DeathOfSkills_MenuDragons	Dragons
+$DeathOfSkills_MenuDragonSouls	Dragon souls taken
+$DeathOfSkills_MenuDragonSoulsHelp	Dragon souls a dragon takes when it kills you, if you have them. When that dragon dies, whoever kills it, they come back; one that flies off and is never seen again keeps them. Summoned and essential dragons take none.
+$DeathOfSkills_MenuFalls	Falls
+$DeathOfSkills_MenuFallMode	A deadly fall
+$DeathOfSkills_MenuFallModeHelp	Where you land: a death like any other, at the bottom. Solid ground: back where you last stood firmly, at the usual cost, so jumping off a mountain is no shortcut down; right after a loading screen, a swim or a ride there is nowhere to go back to, and the fall is a real death. Real death: the fall kills you.
+$DeathOfSkills_MenuFallWhereYouLand	Where you land
+$DeathOfSkills_MenuFallSolidGround	Solid ground
+$DeathOfSkills_MenuFallRealDeath	Real death
+$DeathOfSkills_MenuStressAndFear	Stress and Fear
+$DeathOfSkills_MenuStressMissing	Stress and Fear is not installed, so this does nothing.
+$DeathOfSkills_MenuStress	Stress per death
+$DeathOfSkills_MenuStressHelp	Stress added each time you cheat death. Stress and Fear's stress runs from 0 to 100.
+$DeathOfSkills_MenuDds	Death Defiance System
+$DeathOfSkills_MenuPriorityPending	Priority stays {n} until the game restarts.
+$DeathOfSkills_MenuPriority	Priority
+$DeathOfSkills_MenuPriorityHelp	Which mod handles a death when more than one built on Death Defiance System could: the highest number wins. At 1 Death of Skills gives way to nearly any other; above 255 it comes before nearly all of them. Takes effect when the game restarts.
+$DeathOfSkills_MenuTurnedOff	Death of Skills is turned off on the General page.
+$DeathOfSkills_MenuLoss	Loss
+$DeathOfSkills_MenuProgressLost	Progress lost
+$DeathOfSkills_MenuProgressLostHelp	How much of a full bar toward the next level each skill hit loses. A bar stops at empty: at 50%, a bar at 80% drops to 30% and one at 30% empties.
+$DeathOfSkills_MenuLoseLevels	Empty bar loses a level
+$DeathOfSkills_MenuLoseLevelsHelp	A skill hit with an empty bar drops a level and keeps 1% of the bar below, so the next death empties it before another level goes. Turn off with mods that unlock moves at skill levels, such as Honor In Death.
+$DeathOfSkills_MenuLowestLevel	Lowest level
+$DeathOfSkills_MenuLowestLevelHelp	No skill drops below this. A skill at or below it with an empty bar is passed over for the next one.
+$DeathOfSkills_MenuSkillsHit	Skills hit
+$DeathOfSkills_MenuSkillsHitHelp	How many of your highest ticked skills pay. A skill with nothing left to lose is passed over for the next one. At 18 every ticked skill pays.
+$DeathOfSkills_MenuFormatHighest	Highest %d
+$DeathOfSkills_MenuStreak	Streak
+$DeathOfSkills_MenuStreakMax	Highest multiplier
+$DeathOfSkills_MenuStreakMaxHelp	Each death before the streak ends multiplies the skills hit and the gold lost: by 2 on the second, 3 on the third, up to this. At 0 or 1 there is no streak and every death costs the same.
+$DeathOfSkills_MenuFormatTimes	%dx
+$DeathOfSkills_MenuStreakDeaths	Deaths in the current streak: {n}
+$DeathOfSkills_MenuSleepEnds	Sleep ends it
+$DeathOfSkills_MenuSleepHours	Hours of sleep
+$DeathOfSkills_MenuSleepHoursHelp	Sleep this long without being woken.
+$DeathOfSkills_MenuSleeps	Sleeps needed
+$DeathOfSkills_MenuSleepsHelp	How many times you must sleep that long to end the streak. Dying in between starts the count again.
+$DeathOfSkills_MenuFormatHours	%.1f h
+$DeathOfSkills_MenuCureEnds	Cures end it
+$DeathOfSkills_MenuCureEndsHelp	Cure disease potions, shrines and spells, and anything else DeathOfSkills_KID.ini tags.
+$DeathOfSkills_MenuSkills	Skills
+$DeathOfSkills_MenuSkillsTicked	Only ticked skills lose progress or levels.
